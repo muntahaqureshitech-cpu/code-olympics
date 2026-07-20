@@ -1,11 +1,371 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olympics - Faster, Higher, Stronger</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="home.css">
+
 </head>
 <body>
-    <h1>butterfly</h1>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-circle-fill" style="color:#0085c7"></i> OLYMPICS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="games.html">Games</a></li>
+        <li class="nav-item"><a class="nav-link" href="athletes.html">Athletes</a></li>
+        <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="stripe-corner"></div>
+  <div class="container">
+    <h4 class="reveal">Welcome to the Olympics</h4>
+    <h2 class="reveal reveal-delay-1">Experience the Thrill of the Games</h2>
+    <p class="reveal reveal-delay-2">Join us in celebrating the spirit of sportsmanship, unity, and excellence at the Olympic Games.</p>
+    <a href="games.html" class="btn-hero-primary reveal reveal-delay-3">EXPLORE MORE</a>
+  </div>
+</section>
+
+<!-- ================= FEATURE ICON BAR ================= -->
+<!-- <div class="container">
+  <div class="feature-bar reveal">
+    <div class="row g-3">
+      <div class="col-4 col-md-3 col-lg feature-item">
+        <a href="games.html" class="feature-link">
+          <i class="bi bi-shield-fill"></i><h6>GAMES</h6><p>Explore all Olympic sports</p>
+        </a>
+      </div>
+      <div class="col-4 col-md-3 col-lg feature-item">
+        <a href="athletes.html" class="feature-link">
+          <i class="bi bi-person-running"></i><h6>ATHLETES</h6><p>Meet the world's best athletes</p>
+        </a>
+      </div>
+      <div class="col-4 col-md-3 col-lg feature-item">
+        <a href="news.html" class="feature-link">
+          <i class="bi bi-newspaper"></i><h6>NEWS</h6><p>Latest news &amp; updates</p>
+        </a>
+      </div>
+      <div class="col-4 col-md-3 col-lg feature-item">
+        <a href="games.html" class="feature-link">
+          <i class="bi bi-calendar-event"></i><h6>SCHEDULE</h6><p>Upcoming events and schedule</p>
+        </a>
+      </div>
+      <div class="col-4 col-md-3 col-lg feature-item">
+        <a href="#medals" class="feature-link">
+          <i class="bi bi-award-fill"></i><h6>MEDALS</h6><p>Records &amp; winners</p>
+        </a>
+      </div>
+      <div class="col-4 col-md-3 col-lg feature-item">
+        <a href="#places" class="feature-link">
+          <i class="bi bi-images"></i><h6>GALLERY</h6><p>Iconic moments in pictures</p>
+        </a>
+      </div>
+      <div class="col-4 col-md-3 col-lg feature-item">
+        <a href="about.html" class="feature-link">
+          <i class="bi bi-globe-americas"></i><h6>HISTORY</h6><p>Discover Olympic legacy</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<!-- ================= COUNTDOWN BANNER ================= -->
+<section class="section-wrap pb-0">
+  <div class="container">
+    <div class="countdown-banner reveal">
+      <div class="countdown-left">
+        <span class="countdown-tag">UPCOMING EVENT</span>
+        <h3>PARIS 2024 OLYMPICS</h3>
+        <p class="meta"><i class="bi bi-calendar3 me-1"></i>26 July – 11 August 2024</p>
+        <p class="meta"><i class="bi bi-geo-alt-fill me-1"></i>Paris, France</p>
+        <a href="games.html" class="btn-view-details">View Details <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="countdown-boxes" id="countdownTimer" data-target="2028-07-14T00:00:00">
+        <div class="cbox"><span class="num" id="cd-days">00</span><span class="lbl">DAYS</span></div>
+        <div class="cbox"><span class="num" id="cd-hours">00</span><span class="lbl">HOURS</span></div>
+        <div class="cbox"><span class="num" id="cd-mins">00</span><span class="lbl">MINS</span></div>
+        <div class="cbox"><span class="num" id="cd-secs">00</span><span class="lbl">SECS</span></div>
+      </div>
+      <img src="https://loremflickr.com/400/300/eiffel,tower,olympic,rings?lock=2" class="countdown-img d-none d-lg-block" alt="Paris">
+    </div>
+  </div>
+</section>
+
+<!-- ================= LATEST NEWS ================= -->
+<section class="section-wrap">
+  <div class="container">
+    <div class="title-row reveal">
+      <h2 class="section-title">Latest News</h2>
+      <a href="news.html" class="view-all">View All News <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="position-relative">
+      <div class="slider-arrow slider-arrow-left d-none d-md-flex" id="newsPrev"><i class="bi bi-chevron-left"></i></div>
+      <div class="row g-4 news-row">
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="news-card">
+            <div class="news-img fade-left-on-scroll"><img src="https://loremflickr.com/400/280/eiffel,tower,paris?lock=3" alt="Paris"></div>
+            <div class="news-body">
+              <span class="news-tag">Top News</span>
+              <h6>Paris Olympics 2024 Concludes Successfully</h6>
+              <span class="news-date"><i class="bi bi-calendar3"></i> 7 July 2024</span>
+              <p>The Paris 2024 Olympic Games have come to a spectacular close, celebrating unity.</p>
+              <a href="news.html" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal reveal-delay-1">
+          <div class="news-card">
+            <div class="news-img fade-left-on-scroll"><img src="https://loremflickr.com/400/280/swimming,pool,athlete?lock=4" alt="Swimming"></div>
+            <div class="news-body">
+              <span class="news-tag">Swimming</span>
+              <h6>New World Record in 100m Sprint</h6>
+              <span class="news-date"><i class="bi bi-calendar3"></i> 5 July 2024</span>
+              <p>An amazing performance sets a new world record in men's 100m freestyle.</p>
+              <a href="news.html" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal reveal-delay-2">
+          <div class="news-card">
+            <div class="news-img fade-left-on-scroll"><img src="https://loremflickr.com/400/280/gymnastics,athlete?lock=5" alt="Gymnastics"></div>
+            <div class="news-body">
+              <span class="news-tag">Gymnastics</span>
+              <h6>USA Gymnast Wins All-Around Gold Medal</h6>
+              <span class="news-date"><i class="bi bi-calendar3"></i> 4 July 2024</span>
+              <p>A dominant performance by the USA gymnast seals the all-around gold.</p>
+              <a href="news.html" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal reveal-delay-3">
+          <div class="news-card">
+            <div class="news-img fade-left-on-scroll"><img src="https://loremflickr.com/400/280/sprinter,running,track?lock=6" alt="Sprint"></div>
+            <div class="news-body">
+              <span class="news-tag">Athletics</span>
+              <h6>Historic Sprint Victory in Men's 4x100m Relay</h6>
+              <span class="news-date"><i class="bi bi-calendar3"></i> 3 July 2024</span>
+              <p>Jamaica wins gold in the men's 4x100m relay with an outstanding performance.</p>
+              <a href="news.html" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-arrow slider-arrow-right d-none d-md-flex" id="newsNext"><i class="bi bi-chevron-right"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOP ATHLETES ================= -->
+<section class="section-wrap pt-0">
+  <div class="container">
+    <div class="title-row reveal">
+      <h2 class="section-title">Top Athletes</h2>
+      <a href="athletes.html" class="view-all">View All Athletes <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-2 athlete-card reveal">
+        <div class="athlete-img fade-left-on-scroll"><img src="https://loremflickr.com/300/300/sprinter,athlete,portrait?lock=7" alt="Usain Bolt"></div>
+        <h6>Usain Bolt</h6>
+        <p class="sport">Athletics</p>
+        <p class="medals"><i class="bi bi-trophy-fill"></i> 8 Olympic Golds</p>
+        <a href="athletes.html" class="view-profile">View Profile <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 athlete-card reveal reveal-delay-1">
+        <div class="athlete-img fade-left-on-scroll"><img src="https://loremflickr.com/300/300/gymnast,woman,portrait?lock=8" alt="Simone Biles"></div>
+        <h6>Simone Biles</h6>
+        <p class="sport">Gymnastics</p>
+        <p class="medals"><i class="bi bi-trophy-fill"></i> 7 Olympic Medals</p>
+        <a href="athletes.html" class="view-profile">View Profile <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 athlete-card reveal reveal-delay-2">
+        <div class="athlete-img fade-left-on-scroll"><img src="https://loremflickr.com/300/300/swimmer,man,portrait?lock=9" alt="Michael Phelps"></div>
+        <h6>Michael Phelps</h6>
+        <p class="sport">Swimming</p>
+        <p class="medals"><i class="bi bi-trophy-fill"></i> 23 Olympic Golds</p>
+        <a href="athletes.html" class="view-profile">View Profile <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 athlete-card reveal reveal-delay-3">
+        <div class="athlete-img fade-left-on-scroll"><img src="https://loremflickr.com/300/300/tennis,player,man?lock=10" alt="Novak Djokovic"></div>
+        <h6>Novak Djokovic</h6>
+        <p class="sport">Tennis</p>
+        <p class="medals"><i class="bi bi-trophy-fill"></i> 1 Olympic Gold</p>
+        <a href="athletes.html" class="view-profile">View Profile <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 athlete-card reveal">
+        <div class="athlete-img fade-left-on-scroll"><img src="https://loremflickr.com/300/300/swimmer,woman,portrait?lock=11" alt="Katie Ledecky"></div>
+        <h6>Katie Ledecky</h6>
+        <p class="sport">Swimming</p>
+        <p class="medals"><i class="bi bi-trophy-fill"></i> 7 Olympic Golds</p>
+        <a href="athletes.html" class="view-profile">View Profile <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 athlete-card reveal reveal-delay-1">
+        <div class="athlete-img fade-left-on-scroll"><img src="https://loremflickr.com/300/300/gymnast,man,portrait?lock=12" alt="Kohei Uchimura"></div>
+        <h6>Kohei Uchimura</h6>
+        <p class="sport">Gymnastics</p>
+        <p class="medals"><i class="bi bi-trophy-fill"></i> 7 Olympic Golds</p>
+        <a href="athletes.html" class="view-profile">View Profile <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEDAL TALLY ================= -->
+<section class="section-wrap pt-0" id="medals">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4 reveal">
+        <div class="medal-box">
+          <div class="medal-box-head">
+            <div class="medal-box-title medal-gold"><i class="bi bi-trophy-fill"></i> Gold Medalists</div>
+          </div>
+          <a href="games.html" class="medal-view-all d-block mb-3">View All Gold Medalists →</a>
+          <div class="medal-row"><span class="medal-rank">1</span><div class="medal-country"><span class="name">Caeleb Dressel</span><span class="sport">Swimming</span></div><i class="bi bi-award-fill medal-icon mi-gold"></i></div>
+          <div class="medal-row"><span class="medal-rank">2</span><div class="medal-country"><span class="name">Neeraj Chopra</span><span class="sport">Athletics</span></div><i class="bi bi-award-fill medal-icon mi-gold"></i></div>
+          <div class="medal-row"><span class="medal-rank">3</span><div class="medal-country"><span class="name">Sunisa Lee</span><span class="sport">Gymnastics</span></div><i class="bi bi-award-fill medal-icon mi-gold"></i></div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal reveal-delay-1">
+        <div class="medal-box">
+          <div class="medal-box-head">
+            <div class="medal-box-title medal-silver"><i class="bi bi-trophy-fill"></i> Silver Medalists</div>
+          </div>
+          <a href="games.html" class="medal-view-all d-block mb-3">View All Silver Medalists →</a>
+          <div class="medal-row"><span class="medal-rank">1</span><div class="medal-country"><span class="name">Kyle Chalmers</span><span class="sport">Swimming</span></div><i class="bi bi-award-fill medal-icon mi-silver"></i></div>
+          <div class="medal-row"><span class="medal-rank">2</span><div class="medal-country"><span class="name">Yuto Horigome</span><span class="sport">Skateboarding</span></div><i class="bi bi-award-fill medal-icon mi-silver"></i></div>
+          <div class="medal-row"><span class="medal-rank">3</span><div class="medal-country"><span class="name">Lee Kiefer</span><span class="sport">Fencing</span></div><i class="bi bi-award-fill medal-icon mi-silver"></i></div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal reveal-delay-2">
+        <div class="medal-box">
+          <div class="medal-box-head">
+            <div class="medal-box-title medal-bronze"><i class="bi bi-trophy-fill"></i> Bronze Medalists</div>
+          </div>
+          <a href="games.html" class="medal-view-all d-block mb-3">View All Bronze Medalists →</a>
+          <div class="medal-row"><span class="medal-rank">1</span><div class="medal-country"><span class="name">Evgeny Rylov</span><span class="sport">Swimming</span></div><i class="bi bi-award-fill medal-icon mi-bronze"></i></div>
+          <div class="medal-row"><span class="medal-rank">2</span><div class="medal-country"><span class="name">Peder Fredricson</span><span class="sport">Equestrian</span></div><i class="bi bi-award-fill medal-icon mi-bronze"></i></div>
+          <div class="medal-row"><span class="medal-rank">3</span><div class="medal-country"><span class="name">Busenaz Sürmeneli</span><span class="sport">Boxing</span></div><i class="bi bi-award-fill medal-icon mi-bronze"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OLYMPIC RECORDS ================= -->
+<section class="section-wrap pt-0">
+  <div class="container">
+    <div class="title-row reveal">
+      <h2 class="section-title">Olympic Records</h2>
+      <a href="games.html" class="view-all">View All Records <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-2 reveal">
+        <div class="record-box"><i class="bi bi-lightning-fill"></i><h6>100m Sprint (Men)</h6><div class="record-value">9.58 sec</div><div class="record-holder">Usain Bolt, Beijing 2008</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-1">
+        <div class="record-box"><i class="bi bi-lightning-fill"></i><h6>200m Sprint (Men)</h6><div class="record-value">19.19 sec</div><div class="record-holder">Usain Bolt, Berlin 2009</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-2">
+        <div class="record-box"><i class="bi bi-signpost-split-fill"></i><h6>Marathon (Men)</h6><div class="record-value">2:01:39</div><div class="record-holder">Eliud Kipchoge, Tokyo 2020</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-3">
+        <div class="record-box"><i class="bi bi-arrow-up-circle-fill"></i><h6>High Jump (Men)</h6><div class="record-value">2.45 m</div><div class="record-holder">Javier Sotomayor, Barcelona 1992</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal">
+        <div class="record-box"><i class="bi bi-water"></i><h6>200m Butterfly (Men)</h6><div class="record-value">1:51.51</div><div class="record-holder">Michael Phelps, Beijing 2008</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-1">
+        <div class="record-box"><i class="bi bi-star-fill"></i><h6>All-Around (Women)</h6><div class="record-value">62.198</div><div class="record-holder">Simone Biles, Rio 2016</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="section-wrap pt-0" id="places">
+  <div class="container">
+    <div class="title-row reveal">
+      <h2 class="section-title">Olympic Gallery</h2>
+      <a href="games.html" class="view-all">View Full Gallery <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-2 gallery-item reveal"><img src="https://loremflickr.com/300/220/olympic,rings?lock=13" alt="Rings"></div>
+      <div class="col-6 col-md-4 col-lg-2 gallery-item reveal reveal-delay-1"><img src="https://loremflickr.com/300/220/athlete,medal,celebration?lock=14" alt="Medal"></div>
+      <div class="col-6 col-md-4 col-lg-2 gallery-item reveal reveal-delay-2"><img src="https://loremflickr.com/300/220/swimming,race?lock=15" alt="Swimming"></div>
+      <div class="col-6 col-md-4 col-lg-2 gallery-item reveal reveal-delay-3"><img src="https://loremflickr.com/300/220/eiffel,tower,paris?lock=16" alt="Paris"></div>
+      <div class="col-6 col-md-4 col-lg-2 gallery-item reveal"><img src="https://loremflickr.com/300/220/olympic,stadium?lock=17" alt="Stadium"></div>
+      <div class="col-6 col-md-4 col-lg-2 gallery-item reveal reveal-delay-1"><img src="https://loremflickr.com/300/220/gymnastics,performance?lock=18" alt="Gymnastics"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<button id="scrollTopBtn"><i class="bi bi-arrow-up"></i></button>
+
+<footer id="contact">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <h5><i class="bi bi-circle-fill" style="color:#0085c7"></i> OLYMPICS</h5>
+        <p class="mt-2">The Olympic Games inspire the world through sport, excellence and friendship. Faster, Higher, Stronger – Together.</p>
+        <div class="mt-3">
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="footer-social"><i class="bi bi-facebook"></i></a>
+          <a href="https://twitter.com" target="_blank" rel="noopener" class="footer-social"><i class="bi bi-twitter"></i></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social"><i class="bi bi-instagram"></i></a>
+          <a href="https://youtube.com" target="_blank" rel="noopener" class="footer-social"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h6>QUICK LINKS</h6>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="athletes.html">Athletes</a></li>
+          <li><a href="news.html">News</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h6>EXPLORE</h6>
+        <ul>
+          <li><a href="#medals">Medals</a></li>
+          <li><a href="#places">Gallery</a></li>
+          <li><a href="about.html">History</a></li>
+          <li><a href="contact.html">FAQs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h6>CONTACT US</h6>
+        <p><i class="bi bi-geo-alt-fill me-2"></i>International Olympic Committee, Château de Vidy, 1007 Lausanne, Switzerland</p>
+        <p><i class="bi bi-telephone-fill me-2"></i>+41 21 621 61 11</p>
+        <p><i class="bi bi-envelope-fill me-2"></i>info@olympic.org</p>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Olympics Website. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

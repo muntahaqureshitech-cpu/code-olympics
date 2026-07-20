@@ -1,0 +1,332 @@
+/* ============================================= */
+/* GAMES.CSS - Sirf Games page ke liye specific   */
+/* (Hero, Stats Bar, Sidebar, Sport Cards, CTA)   */
+/* ============================================= */
+
+/* ===== Hero (light background, jaisa screenshot mein hai) ===== */
+/* ===== Hero (background image slideshow, jaisa Home page mein tha) ===== */
+.games-hero{
+  position: relative;
+  background-image: url('games-slide1.jpg.jpeg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  min-height: 520px;
+  padding: 70px 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  animation: gamesXfade 16s 2s infinite;
+  -webkit-animation: gamesXfade 16s 2s infinite;
+  transition: all 4s ease-in-out;
+}
+
+@keyframes gamesXfade {
+  0%   { background-image: url('slide1.jpg.jpeg'); }
+  25%  { background-image: url('slide3.jpg.jpeg'); }
+  50%  { background-image: url('slide2.jpg.jpeg'); }
+  75%  { background-image: url('slide3.jpg.jpeg'); }
+  100% { background-image: url('slide1.jpg.jpeg'); }
+}
+
+.games-hero::before{
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10,26,60,0.92) 0%, rgba(10,26,60,0.55) 45%, rgba(10,26,60,0.1) 100%);
+  z-index: 1;
+}
+
+.games-hero .container{
+  position: relative;
+  z-index: 2;
+}
+.games-hero h1{
+  color: #fff;
+  font-weight: 900;
+  font-size: 2.4rem;
+  letter-spacing: .5px;
+  margin-bottom: 6px;
+}
+.games-hero h5{
+  color: var(--red);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+}
+.games-hero p{
+  color: #dbe0ee;
+  max-width: 480px;
+  margin-bottom: 26px;
+}
+.games-hero h5{
+  color: var(--red);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+}
+.games-hero p{
+  color: var(--text-gray);
+  max-width: 480px;
+  margin-bottom: 26px;
+}
+.games-hero-img{
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(10,26,60,.15);
+}
+.games-hero-img img{
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  display: block;
+}
+.btn-hero-outline-dark{
+  background: transparent;
+  border: 1.5px solid var(--navy);
+  color: var(--navy);
+  padding: 12px 26px;
+  border-radius: 6px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: .3s;
+}
+.btn-hero-outline-dark:hover{
+  background: var(--navy);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* ===== Stats bar (floats over hero bottom) ===== */
+.stats-bar{
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 20px 45px rgba(10,26,60,0.15);
+  padding: 24px 10px;
+  margin-top: -50px;
+  position: relative;
+  z-index: 5;
+}
+.stat-item{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px;
+  justify-content: center;
+}
+.stat-item i{ font-size: 1.6rem; color: var(--red); }
+.stat-item strong{ display: block; font-size: 1.1rem; font-weight: 800; color: var(--navy); }
+.stat-item span{ font-size: .72rem; color: var(--text-gray); }
+
+/* ===== Sidebar ===== */
+.sports-sidebar{
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(10,26,60,.05);
+}
+.sidebar-title{
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 14px;
+  position: relative;
+  padding-bottom: 8px;
+}
+.sidebar-title::after{
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 40px; height: 2px;
+  background: var(--red);
+}
+.sidebar-item{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: .85rem;
+  color: #1c1c2b;
+  cursor: pointer;
+  transition: .25s;
+  margin-bottom: 2px;
+}
+.sidebar-item i{ margin-right: 8px; color: var(--text-gray); width: 16px; }
+.sidebar-item span{ color: var(--text-gray); font-size: .78rem; }
+.sidebar-item:hover{ background: var(--light-bg); }
+.sidebar-item.active{ background: var(--navy); color: #fff; font-weight: 600; }
+.sidebar-item.active i, .sidebar-item.active span{ color: #fff; }
+
+/* ===== Sport cards dropdown ===== */
+.games-dropdown{
+  width: auto;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: .85rem;
+  padding: 8px 14px;
+}
+
+/* ===== Sport cards ===== */
+.sport-card{
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(10,26,60,.08);
+  transition: .35s;
+  height: 100%;
+}
+.sport-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 20px 35px rgba(10,26,60,.15);
+}
+.sport-img{ height: 160px; overflow: hidden; }
+.sport-img img{ width: 100%; height: 100%; object-fit: cover; transition: .5s; }
+.sport-card:hover .sport-img img{ transform: scale(1.1); }
+.sport-body{ padding: 16px; }
+.sport-title{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+.sport-icon{
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .85rem;
+  color: #fff;
+}
+.icon-purple{ background: #7c3aed; }
+.icon-blue{ background: #0085c7; }
+.icon-pink{ background: #e6399e; }
+.icon-navy{ background: var(--navy); }
+.icon-orange{ background: #f4791f; }
+.icon-green{ background: #1a9c4b; }
+.icon-red{ background: var(--red); }
+.icon-teal{ background: #0d9488; }
+
+.sport-body p{
+  color: var(--text-gray);
+  font-size: .82rem;
+  margin-bottom: 14px;
+  min-height: 40px;
+}
+.sport-meta{
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #f1f1f5;
+  padding-top: 12px;
+  margin-bottom: 14px;
+}
+.sport-meta div{ text-align: center; flex: 1; }
+.sport-meta strong{ display: block; font-size: .82rem; font-weight: 700; color: var(--navy); }
+.sport-meta span{ font-size: .65rem; color: var(--text-gray); }
+
+/* ===== Bottom info boxes ===== */
+.info-box{
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  padding: 22px;
+  height: 100%;
+  box-shadow: 0 6px 18px rgba(10,26,60,.05);
+}
+.info-box-title{
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 18px;
+  position: relative;
+  padding-bottom: 8px;
+}
+.info-box-title::after{
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 40px; height: 2px;
+  background: var(--red);
+}
+
+/* Sports by type grid */
+.type-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.type-item{ text-align: center; }
+.type-item i{ font-size: 1.3rem; color: var(--red); display: block; margin-bottom: 6px; }
+.type-item strong{ display: block; font-weight: 800; color: var(--navy); font-size: 1rem; }
+.type-item span{ font-size: .68rem; color: var(--text-gray); }
+
+/* Popular sports rows */
+.popular-row{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f1f1f5;
+}
+.popular-row:last-of-type{ border-bottom: none; }
+.popular-row i{ font-size: 1.1rem; width: 22px; }
+.pname{ flex: 1; font-weight: 600; font-size: .86rem; }
+.pfollow{ font-size: .78rem; font-weight: 700; color: var(--navy); }
+.pfollow small{ font-weight: 400; color: var(--text-gray); }
+
+/* Did you know box */
+.did-you-know{ background: linear-gradient(135deg, #fff8e8 0%, #fff 100%); }
+.dyk-icon{
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 14px;
+}
+.did-you-know p{
+  color: var(--text-gray);
+  font-size: .86rem;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+/* ===== CTA Banner ===== */
+.cta-banner{
+  background: var(--navy);
+  padding: 30px 0;
+}
+.cta-icon{
+  font-size: 2rem;
+  color: var(--gold);
+}
+.cta-banner h5{
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 4px;
+  font-size: 1.05rem;
+}
+.cta-banner p{
+  color: #c7cde0;
+  font-size: .85rem;
+  margin: 0;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 991px){
+  .games-hero-img img{ height: 260px; }
+  .type-grid{ grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 767px){
+  .games-hero h1{ font-size: 1.8rem; }
+  .stats-bar{ margin-top: -30px; }
+  .stat-item{ flex-direction: column; text-align: center; gap: 4px; }
+}

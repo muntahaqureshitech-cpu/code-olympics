@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Athletes - Olympics</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="athletes.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-circle-fill" style="color:#0085c7"></i> OLYMPICS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="games.html">Games</a></li>
+        <li class="nav-item"><a class="nav-link active" href="athletes.html">Athletes</a></li>
+        <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="athletes-hero">
+  <div class="stripe-corner"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-7">
+        <h1 class="fade-left-on-scroll">OLYMPIC<br><span>ATHLETES</span></h1>
+        <p class="fade-left-on-scroll">Meet the world's greatest champions, record holders and rising stars who inspire millions through excellence, dedication and sportsmanship.</p>
+        <div class="d-flex gap-3 flex-wrap fade-left-on-scroll">
+          <a href="#featuredLegends" class="btn-hero-primary">Explore Athletes <i class="bi bi-arrow-right"></i></a>
+          <a href="#hallOfFame" class="btn-hero-outline">Hall of Fame</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS BAR ================= -->
+<div class="container">
+  <div class="stats-bar reveal">
+    <div class="row g-3">
+      <div class="col-4 col-md-2 stat-item"><i class="bi bi-people-fill"></i><div><strong>14,000+</strong><span>Athletes</span></div></div>
+      <div class="col-4 col-md-2 stat-item"><i class="bi bi-globe-americas"></i><div><strong>206</strong><span>Countries</span></div></div>
+      <div class="col-4 col-md-2 stat-item"><i class="bi bi-award-fill"></i><div><strong>1000+</strong><span>Gold Medalists</span></div></div>
+      <div class="col-4 col-md-2 stat-item"><i class="bi bi-trophy-fill"></i><div><strong>400+</strong><span>Olympic Records</span></div></div>
+      <div class="col-4 col-md-2 stat-item"><i class="bi bi-star-fill"></i><div><strong>500+</strong><span>Champions</span></div></div>
+      <div class="col-4 col-md-2 stat-item"><i class="bi bi-calendar3"></i><div><strong>Since 1896</strong><span>Olympic Legacy</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SEARCH FILTER ================= -->
+<section class="section-wrap pb-0">
+  <div class="container">
+    <div class="search-bar reveal">
+      <span class="search-label">SEARCH ATHLETES</span>
+      <div class="row g-2 align-items-center">
+        <div class="col-lg-4">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="text" class="form-control" placeholder="Search by name...">
+          </div>
+        </div>
+        <div class="col-6 col-lg-2"><select class="form-select"><option>All Sports</option></select></div>
+        <div class="col-6 col-lg-2"><select class="form-select"><option>All Countries</option></select></div>
+        <div class="col-6 col-lg-2"><select class="form-select"><option>All Medals</option></select></div>
+        <div class="col-6 col-lg-1"><select class="form-select"><option>All Olympics</option></select></div>
+        <div class="col-lg-1"><button class="btn-search-athlete w-100">Search</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURED LEGENDS ================= -->
+<section class="section-wrap" id="featuredLegends">
+  <div class="container">
+    <h2 class="section-title center-title reveal">Featured Olympic Legends</h2>
+    <div class="position-relative">
+      <div class="slider-arrow slider-arrow-left d-none d-md-flex" id="legendPrev"><i class="bi bi-chevron-left"></i></div>
+      <div class="row g-4">
+        <div class="col-md-4 reveal">
+          <div class="legend-card">
+            <div class="legend-head">
+              <div class="legend-photo"><img src="https://loremflickr.com/200/200/swimmer,man,portrait?lock=40" alt="Michael Phelps"></div>
+              <div>
+                <h6><img src="https://flagcdn.com/w40/us.png" class="flag-icon"> Michael Phelps</h6>
+                <span>USA • Swimming</span>
+                <span class="legend-years">2000 - 2016</span>
+              </div>
+            </div>
+            <div class="legend-medals">
+              <div><strong>23</strong><span>Gold</span></div>
+              <div><strong>3</strong><span>Silver</span></div>
+              <div><strong>2</strong><span>Bronze</span></div>
+              <div><strong>28</strong><span>Total</span></div>
+            </div>
+            <p>The most decorated Olympian of all time. A swimming legend with unmatched records and a true icon of the Games.</p>
+            <a href="#" class="btn-view-details">View Profile <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4 reveal reveal-delay-1">
+          <div class="legend-card">
+            <div class="legend-head">
+              <div class="legend-photo"><img src="https://loremflickr.com/200/200/sprinter,athlete,portrait?lock=41" alt="Usain Bolt"></div>
+              <div>
+                <h6><img src="https://flagcdn.com/w40/jm.png" class="flag-icon"> Usain Bolt</h6>
+                <span>Jamaica • Athletics</span>
+                <span class="legend-years">2008 - 2016</span>
+              </div>
+            </div>
+            <div class="legend-medals">
+              <div><strong>8</strong><span>Gold</span></div>
+              <div><strong>0</strong><span>Silver</span></div>
+              <div><strong>0</strong><span>Bronze</span></div>
+              <div><strong>8</strong><span>Total</span></div>
+            </div>
+            <p>The world's fastest man and a legend of athletics. 8 Olympic golds and countless world records.</p>
+            <a href="#" class="btn-view-details">View Profile <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4 reveal reveal-delay-2">
+          <div class="legend-card">
+            <div class="legend-head">
+              <div class="legend-photo"><img src="https://loremflickr.com/200/200/gymnast,woman,portrait?lock=42" alt="Simone Biles"></div>
+              <div>
+                <h6><img src="https://flagcdn.com/w40/us.png" class="flag-icon"> Simone Biles</h6>
+                <span>USA • Gymnastics</span>
+                <span class="legend-years">2016 - 2024</span>
+              </div>
+            </div>
+            <div class="legend-medals">
+              <div><strong>7</strong><span>Gold</span></div>
+              <div><strong>2</strong><span>Silver</span></div>
+              <div><strong>2</strong><span>Bronze</span></div>
+              <div><strong>11</strong><span>Total</span></div>
+            </div>
+            <p>The most decorated gymnast in history. Her strength, skill and determination redefine greatness.</p>
+            <a href="#" class="btn-view-details">View Profile <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="slider-arrow slider-arrow-right d-none d-md-flex" id="legendNext"><i class="bi bi-chevron-right"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CURRENT CHAMPIONS ================= -->
+<section class="section-wrap pt-0">
+  <div class="container">
+    <div class="title-row reveal">
+      <h2 class="section-title">Current Olympic Champions</h2>
+      <a href="#" class="view-all">View All Champions <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-3 col-lg-2 reveal">
+        <div class="champion-card">
+          <div class="champion-img fade-left-on-scroll"><img src="https://loremflickr.com/200/200/swimmer,portrait?lock=43" alt=""><i class="bi bi-award-fill medal-badge mi-gold"></i></div>
+          <h6>Leon Marchand</h6>
+          <span>Swimming, France</span>
+          <span class="ch-year">Paris 2024</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-1">
+        <div class="champion-card">
+          <div class="champion-img fade-left-on-scroll"><img src="https://loremflickr.com/200/200/sprinter,portrait?lock=44" alt=""><i class="bi bi-award-fill medal-badge mi-gold"></i></div>
+          <h6>Armand Duplantis</h6>
+          <span>Athletics, Sweden</span>
+          <span class="ch-year">Paris 2024</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-2">
+        <div class="champion-card">
+          <div class="champion-img fade-left-on-scroll"><img src="https://loremflickr.com/200/200/athlete,woman,portrait?lock=45" alt=""><i class="bi bi-award-fill medal-badge mi-gold"></i></div>
+          <h6>Julien Alfred</h6>
+          <span>Athletics, St Lucia</span>
+          <span class="ch-year">Paris 2024</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-3">
+        <div class="champion-card">
+          <div class="champion-img fade-left-on-scroll"><img src="https://loremflickr.com/200/200/swimmer,woman,portrait?lock=46" alt=""><i class="bi bi-award-fill medal-badge mi-gold"></i></div>
+          <h6>Katie Ledecky</h6>
+          <span>Swimming, USA</span>
+          <span class="ch-year">Paris 2024</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2 reveal">
+        <div class="champion-card">
+          <div class="champion-img fade-left-on-scroll"><img src="https://loremflickr.com/200/200/sprinter,man,portrait?lock=47" alt=""><i class="bi bi-award-fill medal-badge mi-gold"></i></div>
+          <h6>Noah Lyles</h6>
+          <span>Athletics, USA</span>
+          <span class="ch-year">Paris 2024</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-1">
+        <div class="champion-card">
+          <div class="champion-img fade-left-on-scroll"><img src="https://loremflickr.com/200/200/tennis,man,portrait?lock=48" alt=""><i class="bi bi-award-fill medal-badge mi-gold"></i></div>
+          <h6>Novak Djokovic</h6>
+          <span>Tennis, Serbia</span>
+          <span class="ch-year">Paris 2024</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-2">
+        <div class="champion-card">
+          <div class="champion-img fade-left-on-scroll"><img src="https://loremflickr.com/200/200/tennis,woman,portrait?lock=49" alt=""><i class="bi bi-award-fill medal-badge mi-gold"></i></div>
+          <h6>Zheng Qinwen</h6>
+          <span>Tennis, China</span>
+          <span class="ch-year">Paris 2024</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-3">
+        <div class="champion-card">
+          <div class="champion-img fade-left-on-scroll"><img src="https://loremflickr.com/200/200/archer,woman,portrait?lock=50" alt=""><i class="bi bi-award-fill medal-badge mi-gold"></i></div>
+          <h6>Summer McIntosh</h6>
+          <span>Swimming, Canada</span>
+          <span class="ch-year">Paris 2024</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOP MEDALISTS TABLES ================= -->
+<section class="section-wrap pt-0">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 reveal">
+        <div class="medalist-table">
+          <div class="mt-head">
+            <h6 class="mi-gold-text">TOP GOLD MEDALISTS</h6>
+            <a href="#">View All Gold Medalists <i class="bi bi-arrow-right"></i></a>
+          </div>
+          <div class="mt-row"><span class="rank">1</span><img src="https://loremflickr.com/60/60/swimmer,portrait?lock=51"><div class="mt-info"><strong>Michael Phelps</strong><span><img src="https://flagcdn.com/w20/us.png"> USA</span></div><span class="mt-sport">Swimming</span><span class="mt-count">23</span><i class="bi bi-award-fill mi-gold"></i></div>
+          <div class="mt-row"><span class="rank">2</span><img src="https://loremflickr.com/60/60/gymnast,portrait?lock=52"><div class="mt-info"><strong>Larisa Latynina</strong><span>🏳 USSR</span></div><span class="mt-sport">Gymnastics</span><span class="mt-count">9</span><i class="bi bi-award-fill mi-gold"></i></div>
+          <div class="mt-row"><span class="rank">3</span><img src="https://loremflickr.com/60/60/gymnast,man,portrait?lock=53"><div class="mt-info"><strong>Nikolay Andrianov</strong><span>🏳 USSR</span></div><span class="mt-sport">Gymnastics</span><span class="mt-count">8</span><i class="bi bi-award-fill mi-gold"></i></div>
+          <div class="mt-row"><span class="rank">4</span><img src="https://loremflickr.com/60/60/sprinter,portrait?lock=54"><div class="mt-info"><strong>Usain Bolt</strong><span><img src="https://flagcdn.com/w20/jm.png"> Jamaica</span></div><span class="mt-sport">Athletics</span><span class="mt-count">8</span><i class="bi bi-award-fill mi-gold"></i></div>
+          <div class="mt-row"><span class="rank">5</span><img src="https://loremflickr.com/60/60/swimmer,man,portrait?lock=55"><div class="mt-info"><strong>Mark Spitz</strong><span><img src="https://flagcdn.com/w20/us.png"> USA</span></div><span class="mt-sport">Swimming</span><span class="mt-count">7</span><i class="bi bi-award-fill mi-gold"></i></div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 reveal reveal-delay-1">
+        <div class="medalist-table">
+          <div class="mt-head">
+            <h6 class="mi-silver-text">SILVER MEDAL LEGENDS</h6>
+            <a href="#">View All Silver Medalists <i class="bi bi-arrow-right"></i></a>
+          </div>
+          <div class="mt-row"><span class="rank">1</span><img src="https://loremflickr.com/60/60/gymnast,woman,portrait?lock=56"><div class="mt-info"><strong>Simone Biles</strong><span><img src="https://flagcdn.com/w20/us.png"> USA</span></div><span class="mt-sport">Gymnastics</span><span class="mt-count">2</span><i class="bi bi-award-fill mi-silver"></i></div>
+          <div class="mt-row"><span class="rank">2</span><img src="https://loremflickr.com/60/60/gymnast,woman,portrait?lock=57"><div class="mt-info"><strong>Sunisa Lee</strong><span><img src="https://flagcdn.com/w20/us.png"> USA</span></div><span class="mt-sport">Gymnastics</span><span class="mt-count">3</span><i class="bi bi-award-fill mi-silver"></i></div>
+          <div class="mt-row"><span class="rank">3</span><img src="https://loremflickr.com/60/60/swimmer,woman,portrait?lock=58"><div class="mt-info"><strong>Katie Ledecky</strong><span><img src="https://flagcdn.com/w20/us.png"> USA</span></div><span class="mt-sport">Swimming</span><span class="mt-count">2</span><i class="bi bi-award-fill mi-silver"></i></div>
+          <div class="mt-row"><span class="rank">4</span><img src="https://loremflickr.com/60/60/gymnast,portrait?lock=59"><div class="mt-info"><strong>Nadia Comăneci</strong><span>🏳 Romania</span></div><span class="mt-sport">Gymnastics</span><span class="mt-count">1</span><i class="bi bi-award-fill mi-silver"></i></div>
+          <div class="mt-row"><span class="rank">5</span><img src="https://loremflickr.com/60/60/sprinter,portrait?lock=60"><div class="mt-info"><strong>Carl Lewis</strong><span><img src="https://flagcdn.com/w20/us.png"> USA</span></div><span class="mt-sport">Athletics</span><span class="mt-count">2</span><i class="bi bi-award-fill mi-silver"></i></div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 reveal reveal-delay-2">
+        <div class="medalist-table">
+          <div class="mt-head">
+            <h6 class="mi-bronze-text">BRONZE MEDAL WINNERS</h6>
+            <a href="#">View All Bronze Medalists <i class="bi bi-arrow-right"></i></a>
+          </div>
+          <div class="mt-row"><span class="rank">1</span><img src="https://loremflickr.com/60/60/gymnast,woman,portrait?lock=61"><div class="mt-info"><strong>Aly Raisman</strong><span><img src="https://flagcdn.com/w20/us.png"> USA</span></div><span class="mt-sport">Gymnastics</span><span class="mt-count">2</span><i class="bi bi-award-fill mi-bronze"></i></div>
+          <div class="mt-row"><span class="rank">2</span><img src="https://loremflickr.com/60/60/figure,skater,portrait?lock=62"><div class="mt-info"><strong>Sasha Cohen</strong><span><img src="https://flagcdn.com/w20/us.png"> USA</span></div><span class="mt-sport">Figure Skating</span><span class="mt-count">1</span><i class="bi bi-award-fill mi-bronze"></i></div>
+          <div class="mt-row"><span class="rank">3</span><img src="https://loremflickr.com/60/60/athlete,woman,portrait?lock=63"><div class="mt-info"><strong>Yelena Isinbayeva</strong><span>🏳 Russia</span></div><span class="mt-sport">Athletics</span><span class="mt-count">2</span><i class="bi bi-award-fill mi-bronze"></i></div>
+          <div class="mt-row"><span class="rank">4</span><img src="https://loremflickr.com/60/60/gymnast,man,portrait?lock=64"><div class="mt-info"><strong>Boris Shakhlin</strong><span>🏳 USSR</span></div><span class="mt-sport">Gymnastics</span><span class="mt-count">2</span><i class="bi bi-award-fill mi-bronze"></i></div>
+          <div class="mt-row"><span class="rank">5</span><img src="https://loremflickr.com/60/60/canoe,athlete,portrait?lock=65"><div class="mt-info"><strong>Tony Estanguet</strong><span>🏳 France</span></div><span class="mt-sport">Canoe Slalom</span><span class="mt-count">3</span><i class="bi bi-award-fill mi-bronze"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ATHLETES BY SPORT ================= -->
+<section class="section-wrap pt-0">
+  <div class="container">
+    <div class="title-row reveal">
+      <h2 class="section-title">Athletes by Sport</h2>
+      <a href="games.html" class="view-all">View All Sports <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-3 col-lg-2 reveal"><div class="sport-tile"><img src="https://loremflickr.com/300/220/athletics,track?lock=66"><div class="sport-tile-overlay"><i class="bi bi-lightning-fill"></i><span>Athletics</span><small>1,042 Athletes</small></div></div></div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-1"><div class="sport-tile"><img src="https://loremflickr.com/300/220/swimming,pool?lock=67"><div class="sport-tile-overlay"><i class="bi bi-water"></i><span>Swimming</span><small>1,025 Athletes</small></div></div></div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-2"><div class="sport-tile"><img src="https://loremflickr.com/300/220/gymnastics?lock=68"><div class="sport-tile-overlay"><i class="bi bi-person-arms-up"></i><span>Gymnastics</span><small>1,012 Athletes</small></div></div></div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-3"><div class="sport-tile"><img src="https://loremflickr.com/300/220/cycling,road?lock=69"><div class="sport-tile-overlay"><i class="bi bi-bicycle"></i><span>Cycling</span><small>512 Athletes</small></div></div></div>
+      <div class="col-6 col-md-3 col-lg-2 reveal"><div class="sport-tile"><img src="https://loremflickr.com/300/220/rowing,boat?lock=70"><div class="sport-tile-overlay"><i class="bi bi-water"></i><span>Rowing</span><small>550 Athletes</small></div></div></div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-1"><div class="sport-tile"><img src="https://loremflickr.com/300/220/boxing,ring?lock=71"><div class="sport-tile-overlay"><i class="bi bi-gem"></i><span>Boxing</span><small>286 Athletes</small></div></div></div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-2"><div class="sport-tile"><img src="https://loremflickr.com/300/220/judo,martial?lock=72"><div class="sport-tile-overlay"><i class="bi bi-person-standing"></i><span>Judo</span><small>345 Athletes</small></div></div></div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-3"><div class="sport-tile"><img src="https://loremflickr.com/300/220/wrestling?lock=73"><div class="sport-tile-overlay"><i class="bi bi-person-standing"></i><span>Wrestling</span><small>289 Athletes</small></div></div></div>
+      <div class="col-6 col-md-3 col-lg-2 reveal"><div class="sport-tile"><img src="https://loremflickr.com/300/220/football,soccer?lock=74"><div class="sport-tile-overlay"><i class="bi bi-circle"></i><span>Football</span><small>526 Athletes</small></div></div></div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-1"><div class="sport-tile"><img src="https://loremflickr.com/300/220/basketball,player?lock=75"><div class="sport-tile-overlay"><i class="bi bi-dribbble"></i><span>Basketball</span><small>288 Athletes</small></div></div></div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-2"><div class="sport-tile"><img src="https://loremflickr.com/300/220/volleyball?lock=76"><div class="sport-tile-overlay"><i class="bi bi-circle"></i><span>Volleyball</span><small>240 Athletes</small></div></div></div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-3"><div class="sport-tile"><img src="https://loremflickr.com/300/220/tennis,court?lock=77"><div class="sport-tile-overlay"><i class="bi bi-circle"></i><span>Tennis</span><small>176 Athletes</small></div></div></div>
+      <div class="col-6 col-md-3 col-lg-2 reveal"><div class="sport-tile"><img src="https://loremflickr.com/300/220/archery,bow?lock=78"><div class="sport-tile-overlay"><i class="bi bi-bullseye"></i><span>Archery</span><small>128 Athletes</small></div></div></div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-1"><div class="sport-tile"><img src="https://loremflickr.com/300/220/shooting,rifle?lock=79"><div class="sport-tile-overlay"><i class="bi bi-bullseye"></i><span>Shooting</span><small>262 Athletes</small></div></div></div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-2"><div class="sport-tile"><img src="https://loremflickr.com/300/220/sailing,boat?lock=80"><div class="sport-tile-overlay"><i class="bi bi-wind"></i><span>Sailing</span><small>380 Athletes</small></div></div></div>
+      <div class="col-6 col-md-3 col-lg-2 reveal reveal-delay-3"><div class="sport-tile"><img src="https://loremflickr.com/300/220/fencing,sword?lock=81"><div class="sport-tile-overlay"><i class="bi bi-shield"></i><span>Fencing</span><small>216 Athletes</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HALL OF FAME + RECORDS HIGHLIGHTS ================= -->
+<section class="section-wrap pt-0" id="hallOfFame">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-6 reveal">
+        <div class="panel-box">
+          <div class="title-row mb-3">
+            <h6 class="panel-title">HALL OF FAME</h6>
+            <a href="#" class="view-all">View All Legends <i class="bi bi-arrow-right"></i></a>
+          </div>
+          <div class="row g-3">
+            <div class="col-3 hof-item"><img src="https://loremflickr.com/200/260/sprinter,vintage,portrait?lock=82"><h6>Jesse Owens</h6><span>Athletics</span></div>
+            <div class="col-3 hof-item"><img src="https://loremflickr.com/200/260/gymnast,vintage,portrait?lock=83"><h6>Nadia Comăneci</h6><span>Gymnastics</span></div>
+            <div class="col-3 hof-item"><img src="https://loremflickr.com/200/260/runner,vintage,portrait?lock=84"><h6>Paavo Nurmi</h6><span>Athletics</span></div>
+            <div class="col-3 hof-item"><img src="https://loremflickr.com/200/260/swimmer,vintage,portrait?lock=85"><h6>Mark Spitz</h6><span>Swimming</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 reveal reveal-delay-1">
+        <div class="panel-box">
+          <div class="title-row mb-3">
+            <h6 class="panel-title">OLYMPIC RECORDS HIGHLIGHTS</h6>
+            <a href="#" class="view-all">View All Records <i class="bi bi-arrow-right"></i></a>
+          </div>
+          <div class="row g-3">
+            <div class="col-6 col-md-3 record-mini"><i class="bi bi-lightning-fill"></i><strong>9.58 sec</strong><span>100m Sprint (Men)</span><small>Usain Bolt</small></div>
+            <div class="col-6 col-md-3 record-mini"><i class="bi bi-trophy-fill icon-gold"></i><strong>23</strong><span>Most Gold Medals</span><small>Michael Phelps</small></div>
+            <div class="col-6 col-md-3 record-mini"><i class="bi bi-arrow-up-circle-fill"></i><strong>7.20 m</strong><span>Longest Jump</span><small>Bob Beamon</small></div>
+            <div class="col-6 col-md-3 record-mini"><i class="bi bi-water"></i><strong>2:06.32</strong><span>200m Freestyle</span><small>P. Biondi/C. Phelps</small></div>
+            <div class="col-6 col-md-3 record-mini"><i class="bi bi-send-fill"></i><strong>70.53 m</strong><span>Javelin Throw</span><small>Jan Zelezny</small></div>
+            <div class="col-6 col-md-3 record-mini"><i class="bi bi-award-fill icon-gold"></i><strong>63</strong><span>Medals (All Time)</span><small>Michael Phelps</small></div>
+            <div class="col-6 col-md-3 record-mini"><i class="bi bi-star-fill"></i><strong>16 Years</strong><span>Youngest Gold</span><small>Marjorie Gestring</small></div>
+            <div class="col-6 col-md-3 record-mini"><i class="bi bi-hourglass-split"></i><strong>48 Years</strong><span>Oldest Gold</span><small>Oscar Swahn</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OLYMPIC JOURNEY TIMELINE ================= -->
+<section class="section-wrap pt-0">
+  <div class="container">
+    <h2 class="section-title center-title reveal">The Olympic Journey</h2>
+    <div class="timeline reveal">
+      <div class="timeline-item"><img src="https://loremflickr.com/120/120/olympic,vintage,stadium?lock=86"><strong>1896</strong><span>First Olympic Games</span><small>Athens, Greece</small></div>
+      <div class="timeline-item"><img src="https://loremflickr.com/120/120/sprinter,vintage,portrait?lock=87"><strong>1936</strong><span>Jesse Owens</span><small>Berlin Olympics</small></div>
+      <div class="timeline-item highlight"><img src="https://loremflickr.com/120/120/athlete,protest,portrait?lock=88"><strong>1968</strong><span>Black Power Salute</span><small>Mexico City</small></div>
+      <div class="timeline-item"><img src="https://loremflickr.com/120/120/sprinter,man,portrait?lock=89"><strong>1984</strong><span>Carl Lewis</span><small>Los Angeles</small></div>
+      <div class="timeline-item"><img src="https://loremflickr.com/120/120/sprinter,athlete,portrait?lock=90"><strong>2008</strong><span>Usain Bolt</span><small>Beijing Olympics</small></div>
+      <div class="timeline-item"><img src="https://loremflickr.com/120/120/swimmer,portrait?lock=91"><strong>2016</strong><span>Michael Phelps</span><small>Rio Olympics</small></div>
+      <div class="timeline-item highlight"><img src="https://loremflickr.com/120/120/eiffel,tower,paris?lock=92"><strong>2024</strong><span>Paris Olympics</span><small>New Era Begins</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUOTE + GALLERY ================= -->
+<section class="section-wrap pt-0">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-5 reveal">
+        <div class="quote-box">
+          <i class="bi bi-quote quote-icon"></i>
+          <p>"You can't put a limit on anything. The more you dream, the farther you get."</p>
+          <div class="quote-author">
+            <img src="https://loremflickr.com/60/60/swimmer,man,portrait?lock=93">
+            <span>— Michael Phelps</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal reveal-delay-1">
+        <div class="title-row">
+          <h6 class="panel-title">ATHLETE GALLERY</h6>
+          <a href="#" class="view-all">View Full Gallery <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-2">
+          <div class="col-4 col-md-2-4 gallery-item"><img src="https://loremflickr.com/200/220/swimmer,race?lock=94"></div>
+          <div class="col-4 col-md-2-4 gallery-item"><img src="https://loremflickr.com/200/220/gymnast,performance?lock=95"></div>
+          <div class="col-4 col-md-2-4 gallery-item"><img src="https://loremflickr.com/200/220/sprinter,celebration?lock=96"></div>
+          <div class="col-4 col-md-2-4 gallery-item"><img src="https://loremflickr.com/200/220/tennis,player?lock=97"></div>
+          <div class="col-4 col-md-2-4 gallery-item"><img src="https://loremflickr.com/200/220/boxer,celebration?lock=98"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQS + NEWSLETTER ================= -->
+<section class="section-wrap pt-0">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-6 reveal">
+        <h6 class="panel-title mb-3">FREQUENTLY ASKED QUESTIONS</h6>
+        <div class="accordion faq-accordion" id="athleteFaq">
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#af1">Who is the most decorated Olympic athlete of all time?</button></h2>
+            <div id="af1" class="accordion-collapse collapse show" data-bs-parent="#athleteFaq"><div class="accordion-body">Michael Phelps holds the record with 28 total Olympic medals, including 23 gold medals, making him the most decorated Olympian in history.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#af2">Who has won the most Olympic gold medals?</button></h2>
+            <div id="af2" class="accordion-collapse collapse" data-bs-parent="#athleteFaq"><div class="accordion-body">Michael Phelps also holds this record with 23 individual gold medals across multiple Olympic Games.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#af3">Which country has produced the most Olympic champions?</button></h2>
+            <div id="af3" class="accordion-collapse collapse" data-bs-parent="#athleteFaq"><div class="accordion-body">The United States has produced the most Olympic champions historically, followed by the Soviet Union/Russia and Great Britain.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#af4">Who is the youngest Olympic gold medalist?</button></h2>
+            <div id="af4" class="accordion-collapse collapse" data-bs-parent="#athleteFaq"><div class="accordion-body">Marjorie Gestring won gold in diving at age 13 in the 1936 Berlin Olympics, making her the youngest individual gold medalist.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#af5">How many athletes participate in the Olympic Games?</button></h2>
+            <div id="af5" class="accordion-collapse collapse" data-bs-parent="#athleteFaq"><div class="accordion-body">Over 14,000 athletes from more than 200 countries typically participate in the Summer and Winter Olympic Games combined.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 reveal reveal-delay-1">
+        <div class="newsletter-panel">
+          <h5>Stay Updated with Olympic Athletes</h5>
+          <p>Subscribe to our newsletter and get the latest news, updates and stories of your favorite athletes.</p>
+          <div class="newsletter-box">
+            <input type="email" placeholder="Enter your email address" id="athleteNewsletterEmail">
+            <button id="athleteSubscribeBtn">Subscribe</button>
+          </div>
+          <img src="https://loremflickr.com/500/250/olympic,torch,flame?lock=99" class="newsletter-img" alt="Torch">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<button id="scrollTopBtn"><i class="bi bi-arrow-up"></i></button>
+
+<footer id="contact">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <h5><i class="bi bi-circle-fill" style="color:#0085c7"></i> OLYMPICS</h5>
+        <p class="mt-2">Faster, Higher, Stronger – Together.</p>
+        <div class="mt-3">
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="footer-social"><i class="bi bi-facebook"></i></a>
+          <a href="https://twitter.com" target="_blank" rel="noopener" class="footer-social"><i class="bi bi-twitter"></i></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social"><i class="bi bi-instagram"></i></a>
+          <a href="https://youtube.com" target="_blank" rel="noopener" class="footer-social"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h6>QUICK LINKS</h6>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="games.html">Sports</a></li>
+          <li><a href="games.html">Schedule</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h6>EXPLORE</h6>
+        <ul>
+          <li><a href="index.html#medals">Medals</a></li>
+          <li><a href="athletes.html">Athletes</a></li>
+          <li><a href="#">Olympic History</a></li>
+          <li><a href="#">Videos</a></li>
+          <li><a href="contact.html">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h6>POPULAR SPORTS</h6>
+        <ul>
+          <li><a href="#">Athletics</a></li>
+          <li><a href="#">Swimming</a></li>
+          <li><a href="#">Gymnastics</a></li>
+          <li><a href="#">Cycling</a></li>
+          <li><a href="#">Football</a></li>
+          <li><a href="#">Basketball</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+      <span>&copy; 2026 Olympics Website. All Rights Reserved.</span>
+      <span><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms & Conditions</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

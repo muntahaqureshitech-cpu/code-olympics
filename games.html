@@ -3,610 +3,424 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Games | Olympics</title>
+<title>Games - Olympics</title>
 
-<!-- Bootstrap CSS -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
-<!-- Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-  :root{
-    --navy:#0E2A47;
-    --navy-deep:#081B30;
-    --gold:#D4AF37;
-    --red:#C23B32;
-    --green:#1E7145;
-    --sky:#3A7CA5;
-    --cream:#F6F3EC;
-    --ink:#182430;
-  }
-
-  *{box-sizing:border-box;}
-
-  body{
-    font-family:'Inter', sans-serif;
-    background:var(--cream);
-    color:var(--ink);
-    margin:0;
-  }
-
-  h1,h2,h3, .display-font{
-    font-family:'Bebas Neue', sans-serif;
-    letter-spacing:0.5px;
-  }
-
-  /* ---------- HERO ---------- */
-  .games-hero{
-    position:relative;
-    background:linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 55%, var(--sky) 130%);
-    color:#fff;
-    padding:70px 0 60px;
-    overflow:hidden;
-  }
-
-  .games-hero::before{
-    content:"";
-    position:absolute;
-    top:-60px; right:-60px;
-    width:280px; height:280px;
-    border-radius:50%;
-    border:14px solid rgba(212,175,55,0.35);
-  }
-
-  .rings-strip{
-    display:flex;
-    gap:10px;
-    margin-bottom:18px;
-  }
-  .rings-strip span{
-    width:16px; height:16px;
-    border-radius:50%;
-    display:inline-block;
-    border:3px solid;
-  }
-  .rings-strip span:nth-child(1){border-color:var(--sky);}
-  .rings-strip span:nth-child(2){border-color:#111;}
-  .rings-strip span:nth-child(3){border-color:var(--red);}
-  .rings-strip span:nth-child(4){border-color:var(--gold);}
-  .rings-strip span:nth-child(5){border-color:var(--green);}
-
-  .games-hero h1{
-    font-size:3.4rem;
-    line-height:1;
-    margin-bottom:10px;
-  }
-
-  .games-hero p.lead{
-    max-width:640px;
-    color:rgba(255,255,255,0.85);
-    font-size:1.05rem;
-  }
-
-  /* ---------- FILTER BAR ---------- */
-  .filter-bar{
-    background:var(--navy-deep);
-    padding:14px 0;
-    position:sticky;
-    top:0;
-    z-index:50;
-    box-shadow:0 3px 12px rgba(0,0,0,0.25);
-  }
-
-  .filter-btn{
-    background:transparent;
-    border:1.5px solid rgba(255,255,255,0.35);
-    color:#fff;
-    padding:8px 22px;
-    border-radius:30px;
-    font-weight:600;
-    font-size:0.9rem;
-    margin:4px 6px;
-    transition:all 0.25s ease;
-    cursor:pointer;
-  }
-  .filter-btn:hover{
-    border-color:var(--gold);
-  }
-  .filter-btn.active{
-    background:var(--gold);
-    border-color:var(--gold);
-    color:var(--navy-deep);
-  }
-
-  .search-box{
-    max-width:280px;
-  }
-  .search-box input{
-    border-radius:30px;
-    border:none;
-    padding:8px 18px;
-    font-size:0.9rem;
-  }
-
-  /* ---------- SECTION LABEL ---------- */
-  .section-wrap{
-    padding:55px 0 20px;
-  }
-  .section-eyebrow{
-    color:var(--red);
-    font-weight:700;
-    letter-spacing:2px;
-    font-size:0.8rem;
-    text-transform:uppercase;
-  }
-  .section-wrap h2{
-    font-size:2.3rem;
-    color:var(--navy);
-  }
-
-  /* ---------- GAME CARD ---------- */
-  .game-card{
-    background:#fff;
-    border-radius:14px;
-    overflow:hidden;
-    border:1px solid rgba(14,42,71,0.08);
-    box-shadow:0 6px 18px rgba(14,42,71,0.06);
-    height:100%;
-    transition:transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .game-card:hover{
-    transform:translateY(-6px);
-    box-shadow:0 14px 28px rgba(14,42,71,0.14);
-  }
-
-  .game-card .card-top{
-    padding:22px 22px 0;
-    display:flex;
-    align-items:center;
-    gap:14px;
-  }
-
-  .icon-badge{
-    width:52px;height:52px;
-    min-width:52px;
-    border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-size:1.5rem;
-    color:#fff;
-  }
-
-  .season-tag{
-    font-size:0.7rem;
-    font-weight:700;
-    text-transform:uppercase;
-    letter-spacing:1px;
-    padding:3px 10px;
-    border-radius:20px;
-    display:inline-block;
-  }
-  .season-summer{ background:rgba(194,59,50,0.12); color:var(--red); }
-  .season-winter{ background:rgba(58,124,165,0.14); color:var(--sky); }
-
-  .game-card .card-body-custom{
-    padding:16px 22px 22px;
-  }
-
-  .game-card h3{
-    font-size:1.4rem;
-    margin:10px 0 6px;
-    color:var(--navy);
-  }
-
-  .game-card p{
-    font-size:0.92rem;
-    color:#4a5560;
-    margin-bottom:10px;
-  }
-
-  .more-detail{
-    display:none;
-    font-size:0.88rem;
-    color:#5a6470;
-    border-top:1px dashed rgba(14,42,71,0.15);
-    padding-top:10px;
-    margin-top:6px;
-  }
-
-  .toggle-link{
-    font-size:0.85rem;
-    font-weight:600;
-    color:var(--sky);
-    cursor:pointer;
-    border:none;
-    background:none;
-    padding:0;
-  }
-  .toggle-link:hover{ color:var(--navy); }
-
-  .no-results{
-    display:none;
-    text-align:center;
-    padding:60px 0;
-    color:#8a94a0;
-  }
-
-  footer.simple-footer{
-    background:var(--navy-deep);
-    color:rgba(255,255,255,0.65);
-    text-align:center;
-    padding:22px 0;
-    font-size:0.85rem;
-    margin-top:40px;
-  }
-
-  @media (max-width:576px){
-    .games-hero h1{ font-size:2.4rem; }
-  }
-</style>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- HERO -->
-<section class="games-hero">
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
   <div class="container">
-    <div class="rings-strip">
-      <span></span><span></span><span></span><span></span><span></span>
+    <a class="navbar-brand" href="index.html"><i class="bi bi-circle-fill" style="color:#0085c7"></i> OLYMPICS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+ <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+  <ul class="navbar-nav">
+    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+    <li class="nav-item"><a class="nav-link active" href="games.html">Games</a></li>
+    <li class="nav-item"><a class="nav-link" href="athletes.html">Athletes</a></li>
+    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+  </ul>
+</div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="games-hero">
+  <div class="stripe-corner"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-7">
+        <h1 class="fade-left-on-scroll">OLYMPIC GAMES</h1>
+        <h5 class="fade-left-on-scroll">Uniting the world through sports</h5>
+        <p class="fade-left-on-scroll">Explore all Olympic sports, events and competitions that bring together the world's greatest athletes.</p>
+        <div class="d-flex gap-3 flex-wrap fade-left-on-scroll">
+          <a href="#allSports" class="btn-hero-primary">Explore Schedule <i class="bi bi-arrow-right"></i></a>
+          <a href="#" class="btn-hero-outline-dark">Watch Video</a>
+        </div>
+      </div>
     </div>
-    <span class="section-eyebrow" style="color:var(--gold);">Olympic Program</span>
-    <h1>Games of the Olympics</h1>
-    <p class="lead">From the track to the ice rink, explore every sport that makes up the Summer and Winter Olympic Games — a showcase of speed, strength, precision, and endurance contested by the world's best athletes.</p>
   </div>
 </section>
 
-<!-- FILTER BAR -->
-<div class="filter-bar">
-  <div class="container d-flex flex-wrap align-items-center justify-content-between">
-    <div>
-      <button class="filter-btn active" data-filter="all">All Games</button>
-      <button class="filter-btn" data-filter="summer">Summer</button>
-      <button class="filter-btn" data-filter="winter">Winter</button>
-    </div>
-    <div class="search-box mt-2 mt-md-0">
-      <input type="text" id="gameSearch" class="form-control" placeholder="Search a sport...">
+<!-- ================= STATS BAR ================= -->
+<div class="container">
+  <div class="stats-bar reveal">
+    <div class="row g-3">
+      <div class="col-4 col-md-2 stat-item"><i class="bi bi-award-fill"></i><div><strong>35+</strong><span>Sports</span></div></div>
+      <div class="col-4 col-md-2 stat-item"><i class="bi bi-calendar-event-fill"></i><div><strong>400+</strong><span>Events</span></div></div>
+      <div class="col-4 col-md-2 stat-item"><i class="bi bi-globe-americas"></i><div><strong>200+</strong><span>Nations</span></div></div>
+      <div class="col-4 col-md-2 stat-item"><i class="bi bi-people-fill"></i><div><strong>14,000+</strong><span>Athletes</span></div></div>
+      <div class="col-4 col-md-2 stat-item"><i class="bi bi-arrow-repeat"></i><div><strong>4</strong><span>Years Cycle</span></div></div>
+      <div class="col-4 col-md-2 stat-item"><i class="bi bi-trophy-fill"></i><div><strong>1</strong><span>Dream</span></div></div>
     </div>
   </div>
 </div>
 
-<!-- GAMES GRID -->
-<section class="section-wrap">
+<!-- ================= SPORTS EXPLORER ================= -->
+<section class="section-wrap" id="allSports">
   <div class="container">
-    <span class="section-eyebrow">Sports Included</span>
-    <h2 class="mb-4">Browse by Discipline</h2>
+    <div class="row g-4">
 
-    <div class="row g-4" id="gamesGrid">
-
-      <!-- Athletics -->
-      <div class="col-md-6 col-lg-4 game-item" data-season="summer" data-name="athletics">
-        <div class="game-card">
-          <div class="card-top">
-            <div class="icon-badge" style="background:var(--red);">🏃</div>
-            <div>
-              <span class="season-tag season-summer">Summer</span>
-              <h3 class="mb-0">Athletics</h3>
-            </div>
-          </div>
-          <div class="card-body-custom">
-            <p>The foundation of the Olympics, covering track events (sprints, hurdles, relays), field events (long jump, shot put, javelin), and the marathon.</p>
-            <button class="toggle-link">Read more ↓</button>
-            <div class="more-detail">Athletics has been part of every Summer Olympics since 1896 and includes over 45 individual events, making it the largest sport on the Olympic program by medal count.</div>
-          </div>
+      <!-- Sidebar -->
+      <div class="col-lg-3 reveal">
+        <div class="sports-sidebar">
+          <h6 class="sidebar-title">All Sports</h6>
+          <div class="sidebar-item active"><i class="bi bi-grid-fill"></i> All Sports <span>35+</span></div>
+          <div class="sidebar-item"><i class="bi bi-water"></i> Aquatics <span>5</span></div>
+          <div class="sidebar-item"><i class="bi bi-bullseye"></i> Archery <span>2</span></div>
+          <div class="sidebar-item"><i class="bi bi-lightning-fill"></i> Athletics <span>10</span></div>
+          <div class="sidebar-item"><i class="bi bi-circle"></i> Badminton <span>2</span></div>
+          <div class="sidebar-item"><i class="bi bi-dribbble"></i> Basketball <span>2</span></div>
+          <div class="sidebar-item"><i class="bi bi-gem"></i> Boxing <span>1</span></div>
+          <div class="sidebar-item"><i class="bi bi-water"></i> Canoe Sprint <span>2</span></div>
+          <div class="sidebar-item"><i class="bi bi-bicycle"></i> Cycling <span>4</span></div>
+          <div class="sidebar-item"><i class="bi bi-flower1"></i> Equestrian <span>3</span></div>
+          <div class="sidebar-item"><i class="bi bi-shield"></i> Fencing <span>3</span></div>
+          <div class="sidebar-item"><i class="bi bi-circle"></i> Football <span>2</span></div>
+          <div class="sidebar-item"><i class="bi bi-flag-fill"></i> Golf <span>1</span></div>
+          <div class="sidebar-item"><i class="bi bi-person-arms-up"></i> Gymnastics <span>3</span></div>
+          <div class="sidebar-item"><i class="bi bi-dribbble"></i> Hockey <span>2</span></div>
+          <div class="sidebar-item"><i class="bi bi-person-standing"></i> Judo <span>2</span></div>
+          <div class="sidebar-item"><i class="bi bi-water"></i> Rowing <span>2</span></div>
+          <div class="sidebar-item"><i class="bi bi-wind"></i> Sailing <span>2</span></div>
+          <div class="sidebar-item"><i class="bi bi-bullseye"></i> Shooting <span>4</span></div>
+          <div class="sidebar-item"><i class="bi bi-water"></i> Swimming <span>5</span></div>
+          <div class="sidebar-item"><i class="bi bi-circle"></i> Table Tennis <span>1</span></div>
+          <div class="sidebar-item"><i class="bi bi-circle"></i> Tennis <span>1</span></div>
+          <div class="sidebar-item"><i class="bi bi-circle"></i> Volleyball <span>2</span></div>
+          <div class="sidebar-item"><i class="bi bi-trophy"></i> Weightlifting <span>2</span></div>
+          <div class="sidebar-item"><i class="bi bi-person-standing"></i> Wrestling <span>2</span></div>
+          <a href="#" class="btn-view-details w-100 justify-content-center mt-3">View All Sports <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
 
-      <!-- Swimming -->
-      <div class="col-md-6 col-lg-4 game-item" data-season="summer" data-name="swimming">
-        <div class="game-card">
-          <div class="card-top">
-            <div class="icon-badge" style="background:var(--sky);">🏊</div>
-            <div>
-              <span class="season-tag season-summer">Summer</span>
-              <h3 class="mb-0">Swimming</h3>
+      <!-- Sport Cards -->
+      <div class="col-lg-9">
+        <div class="title-row reveal">
+          <h2 class="section-title">Explore All Olympic Sports</h2>
+          <select class="form-select games-dropdown">
+            <option>Summer Games</option>
+            <option>Winter Games</option>
+          </select>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-xl-3 reveal">
+            <div class="sport-card">
+              <div class="sport-img"><img src="https://loremflickr.com/400/280/sprinter,athletics,track?lock=21" alt="Athletics"></div>
+              <div class="sport-body">
+                <div class="sport-title"><i class="bi bi-lightning-fill sport-icon icon-purple"></i> Athletics</div>
+                <p>The foundation of the Olympic Games, featuring track and field events.</p>
+                <div class="sport-meta">
+                  <div><strong>48</strong><span>Events</span></div>
+                  <div><strong>1896</strong><span>First Appeared</span></div>
+                  <div><strong>Track & Field</strong><span>Category</span></div>
+                </div>
+                <a href="#" class="btn-tour">View Events <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
-          <div class="card-body-custom">
-            <p>Contested in the pool across freestyle, backstroke, breaststroke, and butterfly, plus relays and individual medley events.</p>
-            <button class="toggle-link">Read more ↓</button>
-            <div class="more-detail">Swimming is one of the most-watched Olympic sports, known for producing some of the highest individual medal totals in Olympic history.</div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Gymnastics -->
-      <div class="col-md-6 col-lg-4 game-item" data-season="summer" data-name="gymnastics">
-        <div class="game-card">
-          <div class="card-top">
-            <div class="icon-badge" style="background:var(--gold);">🤸</div>
-            <div>
-              <span class="season-tag season-summer">Summer</span>
-              <h3 class="mb-0">Gymnastics</h3>
+          <div class="col-md-6 col-xl-3 reveal reveal-delay-1">
+            <div class="sport-card">
+              <div class="sport-img"><img src="https://loremflickr.com/400/280/swimmer,butterfly,pool?lock=22" alt="Swimming"></div>
+              <div class="sport-body">
+                <div class="sport-title"><i class="bi bi-water sport-icon icon-blue"></i> Swimming</div>
+                <p>A sport of speed, endurance and technique in the water.</p>
+                <div class="sport-meta">
+                  <div><strong>37</strong><span>Events</span></div>
+                  <div><strong>1896</strong><span>First Appeared</span></div>
+                  <div><strong>Pool</strong><span>Category</span></div>
+                </div>
+                <a href="#" class="btn-tour">View Events <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
-          <div class="card-body-custom">
-            <p>Includes artistic gymnastics (vault, bars, beam, floor), rhythmic gymnastics, and trampoline events judged on execution and difficulty.</p>
-            <button class="toggle-link">Read more ↓</button>
-            <div class="more-detail">Gymnastics demands a rare blend of strength, flexibility, and artistry, with routines scored by a panel of international judges.</div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Basketball -->
-      <div class="col-md-6 col-lg-4 game-item" data-season="summer" data-name="basketball">
-        <div class="game-card">
-          <div class="card-top">
-            <div class="icon-badge" style="background:var(--green);">🏀</div>
-            <div>
-              <span class="season-tag season-summer">Summer</span>
-              <h3 class="mb-0">Basketball</h3>
+          <div class="col-md-6 col-xl-3 reveal reveal-delay-2">
+            <div class="sport-card">
+              <div class="sport-img"><img src="https://loremflickr.com/400/280/gymnast,balance,beam?lock=23" alt="Gymnastics"></div>
+              <div class="sport-body">
+                <div class="sport-title"><i class="bi bi-person-arms-up sport-icon icon-pink"></i> Gymnastics</div>
+                <p>Showcasing strength, balance, flexibility and coordination.</p>
+                <div class="sport-meta">
+                  <div><strong>18</strong><span>Events</span></div>
+                  <div><strong>1896</strong><span>First Appeared</span></div>
+                  <div><strong>Artistic</strong><span>Category</span></div>
+                </div>
+                <a href="#" class="btn-tour">View Events <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
-          <div class="card-body-custom">
-            <p>A fast-paced team sport played in men's and women's tournaments, with 3x3 basketball added as a newer Olympic format.</p>
-            <button class="toggle-link">Read more ↓</button>
-            <div class="more-detail">Olympic basketball features national teams competing in a group stage followed by knockout rounds to determine the medalists.</div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Football -->
-      <div class="col-md-6 col-lg-4 game-item" data-season="summer" data-name="football">
-        <div class="game-card">
-          <div class="card-top">
-            <div class="icon-badge" style="background:var(--navy);">⚽</div>
-            <div>
-              <span class="season-tag season-summer">Summer</span>
-              <h3 class="mb-0">Football</h3>
+          <div class="col-md-6 col-xl-3 reveal reveal-delay-3">
+            <div class="sport-card">
+              <div class="sport-img"><img src="https://loremflickr.com/400/280/cyclist,road,race?lock=24" alt="Cycling"></div>
+              <div class="sport-body">
+                <div class="sport-title"><i class="bi bi-bicycle sport-icon icon-navy"></i> Cycling</div>
+                <p>Racing against time across roads, tracks and terrains.</p>
+                <div class="sport-meta">
+                  <div><strong>22</strong><span>Events</span></div>
+                  <div><strong>1896</strong><span>First Appeared</span></div>
+                  <div><strong>Road & Track</strong><span>Category</span></div>
+                </div>
+                <a href="#" class="btn-tour">View Events <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
-          <div class="card-body-custom">
-            <p>One of the most attended Olympic sports, featuring men's (mostly U-23 squads) and women's national team tournaments.</p>
-            <button class="toggle-link">Read more ↓</button>
-            <div class="more-detail">Olympic football matches are often held across multiple host cities due to the large number of teams and stadium requirements.</div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Boxing -->
-      <div class="col-md-6 col-lg-4 game-item" data-season="summer" data-name="boxing">
-        <div class="game-card">
-          <div class="card-top">
-            <div class="icon-badge" style="background:var(--red);">🥊</div>
-            <div>
-              <span class="season-tag season-summer">Summer</span>
-              <h3 class="mb-0">Boxing</h3>
+          <div class="col-md-6 col-xl-3 reveal">
+            <div class="sport-card">
+              <div class="sport-img"><img src="https://loremflickr.com/400/280/basketball,player,dunk?lock=25" alt="Basketball"></div>
+              <div class="sport-body">
+                <div class="sport-title"><i class="bi bi-dribbble sport-icon icon-orange"></i> Basketball</div>
+                <p>A fast-paced game of skill, strategy and teamwork.</p>
+                <div class="sport-meta">
+                  <div><strong>2</strong><span>Events</span></div>
+                  <div><strong>1936</strong><span>First Appeared</span></div>
+                  <div><strong>Team</strong><span>Category</span></div>
+                </div>
+                <a href="#" class="btn-tour">View Events <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
-          <div class="card-body-custom">
-            <p>Amateur boxing contested across multiple weight categories for both men and women, decided by rounds and judge scoring.</p>
-            <button class="toggle-link">Read more ↓</button>
-            <div class="more-detail">Olympic boxing has launched the careers of many professional world champions and remains one of the oldest combat sports on the program.</div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Cycling -->
-      <div class="col-md-6 col-lg-4 game-item" data-season="summer" data-name="cycling">
-        <div class="game-card">
-          <div class="card-top">
-            <div class="icon-badge" style="background:var(--green);">🚴</div>
-            <div>
-              <span class="season-tag season-summer">Summer</span>
-              <h3 class="mb-0">Cycling</h3>
+          <div class="col-md-6 col-xl-3 reveal reveal-delay-1">
+            <div class="sport-card">
+              <div class="sport-img"><img src="https://loremflickr.com/400/280/football,soccer,match?lock=26" alt="Football"></div>
+              <div class="sport-body">
+                <div class="sport-title"><i class="bi bi-circle sport-icon icon-green"></i> Football</div>
+                <p>The world's most popular sport, played with passion and teamwork.</p>
+                <div class="sport-meta">
+                  <div><strong>2</strong><span>Events</span></div>
+                  <div><strong>1900</strong><span>First Appeared</span></div>
+                  <div><strong>Team</strong><span>Category</span></div>
+                </div>
+                <a href="#" class="btn-tour">View Events <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
-          <div class="card-body-custom">
-            <p>Covers road racing, track cycling, BMX, and mountain biking disciplines testing speed, endurance, and technical skill.</p>
-            <button class="toggle-link">Read more ↓</button>
-            <div class="more-detail">Track cycling events take place in a velodrome, while road races can span well over 100 kilometers through the host city and countryside.</div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Tennis -->
-      <div class="col-md-6 col-lg-4 game-item" data-season="summer" data-name="tennis">
-        <div class="game-card">
-          <div class="card-top">
-            <div class="icon-badge" style="background:var(--sky);">🎾</div>
-            <div>
-              <span class="season-tag season-summer">Summer</span>
-              <h3 class="mb-0">Tennis</h3>
+          <div class="col-md-6 col-xl-3 reveal reveal-delay-2">
+            <div class="sport-card">
+              <div class="sport-img"><img src="https://loremflickr.com/400/280/boxing,ring,fight?lock=27" alt="Boxing"></div>
+              <div class="sport-body">
+                <div class="sport-title"><i class="bi bi-gem sport-icon icon-red"></i> Boxing</div>
+                <p>A test of strength, speed and determination in the ring.</p>
+                <div class="sport-meta">
+                  <div><strong>13</strong><span>Events</span></div>
+                  <div><strong>1904</strong><span>First Appeared</span></div>
+                  <div><strong>Combat</strong><span>Category</span></div>
+                </div>
+                <a href="#" class="btn-tour">View Events <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
-          <div class="card-body-custom">
-            <p>Singles and doubles competition for men and women, returning to the Olympic program in 1988 after a long absence.</p>
-            <button class="toggle-link">Read more ↓</button>
-            <div class="more-detail">Unlike Grand Slam tournaments, Olympic tennis matches are best-of-three sets (except the men's final, which is best-of-five).</div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Ice Hockey -->
-      <div class="col-md-6 col-lg-4 game-item" data-season="winter" data-name="ice hockey">
-        <div class="game-card">
-          <div class="card-top">
-            <div class="icon-badge" style="background:var(--sky);">🏒</div>
-            <div>
-              <span class="season-tag season-winter">Winter</span>
-              <h3 class="mb-0">Ice Hockey</h3>
+          <div class="col-md-6 col-xl-3 reveal reveal-delay-3">
+            <div class="sport-card">
+              <div class="sport-img"><img src="https://loremflickr.com/400/280/rowing,boat,team?lock=28" alt="Rowing"></div>
+              <div class="sport-body">
+                <div class="sport-title"><i class="bi bi-water sport-icon icon-teal"></i> Rowing</div>
+                <p>A test of endurance, teamwork and perfect synchronization.</p>
+                <div class="sport-meta">
+                  <div><strong>14</strong><span>Events</span></div>
+                  <div><strong>1900</strong><span>First Appeared</span></div>
+                  <div><strong>Water</strong><span>Category</span></div>
+                </div>
+                <a href="#" class="btn-tour">View Events <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
-          <div class="card-body-custom">
-            <p>A high-speed team sport on ice, widely considered the marquee event of the Winter Olympics.</p>
-            <button class="toggle-link">Read more ↓</button>
-            <div class="more-detail">Olympic ice hockey has featured legendary moments, including historic upsets between rival hockey powerhouses.</div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Figure Skating -->
-      <div class="col-md-6 col-lg-4 game-item" data-season="winter" data-name="figure skating">
-        <div class="game-card">
-          <div class="card-top">
-            <div class="icon-badge" style="background:var(--gold);">⛸️</div>
-            <div>
-              <span class="season-tag season-winter">Winter</span>
-              <h3 class="mb-0">Figure Skating</h3>
+          <div class="col-md-6 col-xl-3 reveal">
+            <div class="sport-card">
+              <div class="sport-img"><img src="https://loremflickr.com/400/280/judo,martial,arts?lock=29" alt="Judo"></div>
+              <div class="sport-body">
+                <div class="sport-title"><i class="bi bi-person-standing sport-icon icon-navy"></i> Judo</div>
+                <p>A martial art and Olympic sport that builds strength and discipline.</p>
+                <div class="sport-meta">
+                  <div><strong>14</strong><span>Events</span></div>
+                  <div><strong>1964</strong><span>First Appeared</span></div>
+                  <div><strong>Combat</strong><span>Category</span></div>
+                </div>
+                <a href="#" class="btn-tour">View Events <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
-          <div class="card-body-custom">
-            <p>Combines athleticism and artistry on ice, judged across singles, pairs, ice dance, and team events.</p>
-            <button class="toggle-link">Read more ↓</button>
-            <div class="more-detail">Figure skating has been part of the Olympics since 1908, even before the Winter Games officially existed as a separate event.</div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Alpine Skiing -->
-      <div class="col-md-6 col-lg-4 game-item" data-season="winter" data-name="alpine skiing">
-        <div class="game-card">
-          <div class="card-top">
-            <div class="icon-badge" style="background:var(--navy);">⛷️</div>
-            <div>
-              <span class="season-tag season-winter">Winter</span>
-              <h3 class="mb-0">Alpine Skiing</h3>
+          <div class="col-md-6 col-xl-3 reveal reveal-delay-1">
+            <div class="sport-card">
+              <div class="sport-img"><img src="https://loremflickr.com/400/280/sailing,boat,ocean?lock=30" alt="Sailing"></div>
+              <div class="sport-body">
+                <div class="sport-title"><i class="bi bi-wind sport-icon icon-teal"></i> Sailing</div>
+                <p>Harness the wind and race in the open water.</p>
+                <div class="sport-meta">
+                  <div><strong>10</strong><span>Events</span></div>
+                  <div><strong>1900</strong><span>First Appeared</span></div>
+                  <div><strong>Water</strong><span>Category</span></div>
+                </div>
+                <a href="#" class="btn-tour">View Events <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
-          <div class="card-body-custom">
-            <p>High-speed downhill and technical slalom events raced against the clock on steep mountain courses.</p>
-            <button class="toggle-link">Read more ↓</button>
-            <div class="more-detail">Downhill skiers can reach speeds of over 130 km/h, making it one of the fastest non-motorized sports on Earth.</div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Snowboarding -->
-      <div class="col-md-6 col-lg-4 game-item" data-season="winter" data-name="snowboarding">
-        <div class="game-card">
-          <div class="card-top">
-            <div class="icon-badge" style="background:var(--red);">🏂</div>
-            <div>
-              <span class="season-tag season-winter">Winter</span>
-              <h3 class="mb-0">Snowboarding</h3>
+          <div class="col-md-6 col-xl-3 reveal reveal-delay-2">
+            <div class="sport-card">
+              <div class="sport-img"><img src="https://loremflickr.com/400/280/shooting,rifle,target?lock=31" alt="Shooting"></div>
+              <div class="sport-body">
+                <div class="sport-title"><i class="bi bi-bullseye sport-icon icon-orange"></i> Shooting</div>
+                <p>Accuracy, control and calmness under pressure.</p>
+                <div class="sport-meta">
+                  <div><strong>15</strong><span>Events</span></div>
+                  <div><strong>1896</strong><span>First Appeared</span></div>
+                  <div><strong>Target</strong><span>Category</span></div>
+                </div>
+                <a href="#" class="btn-tour">View Events <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
-          <div class="card-body-custom">
-            <p>Includes halfpipe, slopestyle, big air, and snowboard cross, blending style with technical execution.</p>
-            <button class="toggle-link">Read more ↓</button>
-            <div class="more-detail">Snowboarding joined the Winter Olympic program in 1998 and has since become one of its most popular events with younger audiences.</div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Curling -->
-      <div class="col-md-6 col-lg-4 game-item" data-season="winter" data-name="curling">
-        <div class="game-card">
-          <div class="card-top">
-            <div class="icon-badge" style="background:var(--green);">🥌</div>
-            <div>
-              <span class="season-tag season-winter">Winter</span>
-              <h3 class="mb-0">Curling</h3>
+          <div class="col-md-6 col-xl-3 reveal reveal-delay-3">
+            <div class="sport-card">
+              <div class="sport-img"><img src="https://loremflickr.com/400/280/weightlifting,gym,barbell?lock=32" alt="Weightlifting"></div>
+              <div class="sport-body">
+                <div class="sport-title"><i class="bi bi-trophy sport-icon icon-purple"></i> Weightlifting</div>
+                <p>Max strength, max focus, lift to glory.</p>
+                <div class="sport-meta">
+                  <div><strong>15</strong><span>Events</span></div>
+                  <div><strong>1896</strong><span>First Appeared</span></div>
+                  <div><strong>Strength</strong><span>Category</span></div>
+                </div>
+                <a href="#" class="btn-tour">View Events <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
-          <div class="card-body-custom">
-            <p>A strategic precision sport where teams slide stones across ice toward a target area, often called "chess on ice."</p>
-            <button class="toggle-link">Read more ↓</button>
-            <div class="more-detail">Curling includes men's, women's, and mixed doubles competitions, testing accuracy, teamwork, and tactical planning.</div>
-          </div>
+
         </div>
       </div>
-
-      <!-- Speed Skating -->
-      <div class="col-md-6 col-lg-4 game-item" data-season="winter" data-name="speed skating">
-        <div class="game-card">
-          <div class="card-top">
-            <div class="icon-badge" style="background:var(--sky);">⛸️</div>
-            <div>
-              <span class="season-tag season-winter">Winter</span>
-              <h3 class="mb-0">Speed Skating</h3>
-            </div>
-          </div>
-          <div class="card-body-custom">
-            <p>Races on an oval ice track, contested over short track and long track formats at various distances.</p>
-            <button class="toggle-link">Read more ↓</button>
-            <div class="more-detail">Long track speed skating rewards raw speed and endurance, while short track adds tight-pack tactical racing on a smaller rink.</div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="no-results" id="noResults">
-      <h3>No games found</h3>
-      <p>Try a different search term or filter.</p>
     </div>
   </div>
 </section>
 
-<footer class="simple-footer">
-  Olympics Informational Website &mdash; Games Page
+<!-- ================= BOTTOM 3 BOXES ================= -->
+<section class="section-wrap pt-0">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 reveal">
+        <div class="info-box">
+          <h6 class="info-box-title">Olympic Sports By Type</h6>
+          <div class="type-grid">
+            <div class="type-item"><i class="bi bi-person-fill"></i><strong>32</strong><span>Individual Sports</span></div>
+            <div class="type-item"><i class="bi bi-people-fill"></i><strong>18</strong><span>Team Sports</span></div>
+            <div class="type-item"><i class="bi bi-gem"></i><strong>7</strong><span>Combat Sports</span></div>
+            <div class="type-item"><i class="bi bi-water"></i><strong>12</strong><span>Water Sports</span></div>
+            <div class="type-item"><i class="bi bi-bullseye"></i><strong>10</strong><span>Target Sports</span></div>
+          </div>
+          <a href="#" class="btn-view-details w-100 justify-content-center">Explore All Types <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-4 reveal reveal-delay-1">
+        <div class="info-box">
+          <h6 class="info-box-title">Popular Sports</h6>
+          <div class="popular-row"><i class="bi bi-lightning-fill icon-purple"></i><span class="pname">Athletics</span><span class="pfollow">2.5M+ <small>Followers</small></span></div>
+          <div class="popular-row"><i class="bi bi-water icon-blue"></i><span class="pname">Swimming</span><span class="pfollow">2.1M+ <small>Followers</small></span></div>
+          <div class="popular-row"><i class="bi bi-person-arms-up icon-pink"></i><span class="pname">Gymnastics</span><span class="pfollow">1.8M+ <small>Followers</small></span></div>
+          <div class="popular-row"><i class="bi bi-circle icon-green"></i><span class="pname">Football</span><span class="pfollow">1.6M+ <small>Followers</small></span></div>
+          <div class="popular-row"><i class="bi bi-dribbble icon-orange"></i><span class="pname">Basketball</span><span class="pfollow">1.4M+ <small>Followers</small></span></div>
+          <a href="#" class="btn-view-details w-100 justify-content-center mt-3">View All Popular Sports <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-4 reveal reveal-delay-2">
+        <div class="info-box did-you-know">
+          <div class="dyk-icon"><i class="bi bi-lightbulb-fill"></i></div>
+          <h6 class="info-box-title">Did You Know?</h6>
+          <p>The modern Olympic Games feature more than 35 sports and over 400 events across summer and winter editions.</p>
+          <a href="#" class="btn-view-details">More Olympic Facts <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA BANNER ================= -->
+<section class="cta-banner">
+  <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-3">
+      <i class="bi bi-trophy-fill cta-icon"></i>
+      <div>
+        <h5>Celebrate Every Game. Respect Every Athlete.</h5>
+        <p>The Olympics is more than a competition – it's a celebration of excellence, friendship and respect.</p>
+      </div>
+    </div>
+    <a href="#allSports" class="btn-hero-primary">Explore Schedule <i class="bi bi-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<button id="scrollTopBtn"><i class="bi bi-arrow-up"></i></button>
+
+<footer id="contact">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <h5><i class="bi bi-circle-fill" style="color:#0085c7"></i> OLYMPICS</h5>
+        <p class="mt-2">Faster, Higher, Stronger – Together.</p>
+        <div class="mt-3">
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="footer-social"><i class="bi bi-facebook"></i></a>
+          <a href="https://twitter.com" target="_blank" rel="noopener" class="footer-social"><i class="bi bi-twitter"></i></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social"><i class="bi bi-instagram"></i></a>
+          <a href="https://youtube.com" target="_blank" rel="noopener" class="footer-social"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h6>QUICK LINKS</h6>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="games.html">Sports</a></li>
+          <li><a href="games.html">Schedule</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="games.html">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h6>EXPLORE</h6>
+        <ul>
+          <li><a href="index.html#medals">Medals</a></li>
+          <li><a href="index.html">Athletes</a></li>
+          <li><a href="#">Records</a></li>
+          <li><a href="#">Videos</a></li>
+          <li><a href="contact.html">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h6>CONTACT US</h6>
+        <p><i class="bi bi-geo-alt-fill me-2"></i>International Olympic Committee, Château de Vidy, 1007 Lausanne, Switzerland</p>
+        <p><i class="bi bi-telephone-fill me-2"></i>+41 21 621 61 11</p>
+        <p><i class="bi bi-envelope-fill me-2"></i>info@olympic.org</p>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+      <span>&copy; 2026 Olympics Website. All Rights Reserved.</span>
+      <span><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms & Conditions</a></span>
+    </div>
+  </div>
 </footer>
 
-<!-- jQuery -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<!-- Bootstrap Bundle JS -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
-
-<script>
-$(function(){
-
-  // Filter by season
-  $('.filter-btn').on('click', function(){
-    $('.filter-btn').removeClass('active');
-    $(this).addClass('active');
-    var filter = $(this).data('filter');
-
-    if(filter === 'all'){
-      $('.game-item').fadeIn(250);
-    } else {
-      $('.game-item').each(function(){
-        if($(this).data('season') === filter){
-          $(this).fadeIn(250);
-        } else {
-          $(this).hide();
-        }
-      });
-    }
-    checkResults();
-  });
-
-  // Search
-  $('#gameSearch').on('keyup', function(){
-    var query = $(this).val().toLowerCase();
-    var activeFilter = $('.filter-btn.active').data('filter');
-
-    $('.game-item').each(function(){
-      var name = $(this).data('name');
-      var matchesSearch = name.indexOf(query) !== -1;
-      var matchesFilter = (activeFilter === 'all') || ($(this).data('season') === activeFilter);
-
-      if(matchesSearch && matchesFilter){
-        $(this).show();
-      } else {
-        $(this).hide();
-      }
-    });
-    checkResults();
-  });
-
-  function checkResults(){
-    var visible = $('.game-item:visible').length;
-    if(visible === 0){
-      $('#noResults').fadeIn(200);
-    } else {
-      $('#noResults').hide();
-    }
-  }
-
-  // Read more toggle
-  $('.toggle-link').on('click', function(){
-    var detail = $(this).siblings('.more-detail');
-    detail.slideToggle(200);
-    $(this).text(detail.is(':visible') ? 'Read less ↑' : 'Read more ↓');
-  });
-
-});
-</script>
-
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
